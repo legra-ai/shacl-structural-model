@@ -30,6 +30,7 @@ jobs:
       - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@e810aeb5bb44fcc25473901a4797035876eb2b66
         id: release
         with:
+          release-bump: patch
           breaking-change-bump: minor
           token: ${{ github.token }}
           plan-only: 'true'
@@ -90,6 +91,7 @@ jobs:
       - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@e810aeb5bb44fcc25473901a4797035876eb2b66
         id: release
         with:
+          release-bump: patch
           breaking-change-bump: minor
           # Non-main preparation is read-only. A missing writer token on main
           # must remain an error, so select the non-main token first.
