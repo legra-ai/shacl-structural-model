@@ -5,6 +5,7 @@
   "targets": [],
   "components": [],
   "property_shapes": [],
+  "conditions": [],
   "deactivated": null,
   "severity": "Violation",
   "messages": [],
