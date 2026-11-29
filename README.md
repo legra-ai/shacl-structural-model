@@ -36,6 +36,18 @@ newest drafts: each draft feature is added as a model-only declaration as it is
 modelled, and the declarations listed in this README are the ones modelled so
 far. SHACL-JS is outside the scope.
 
+### Conditional shapes
+
+`NodeShape::conditions` and `PropertyShape::conditions` retain `sh:condition`
+shape references from [SHACL 1.2 Core, Working Draft 26 November 2026,
+section 3.1.7](https://www.w3.org/TR/2026/WD-shacl12-core-20261126/#conditional-shapes).
+Both constructors start with no conditions; `with_condition` appends a reference
+without requiring traits on caller-owned terms. References retain IRI or blank
+node identities through JSON and Postcard. The consumer checks conditions
+against the focus node, including on property shapes; this model does not
+execute them. The remaining declarations below retain their individually dated
+specification references.
+
 ### SHACL 1.2 Core declarations
 
 These follow [SHACL 1.2 Core, Working Draft 16 November 2026](https://www.w3.org/TR/2026/WD-shacl12-core-20261116/). The crate
