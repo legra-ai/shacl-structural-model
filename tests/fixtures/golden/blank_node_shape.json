@@ -15,6 +15,7 @@
       }
     }
   ],
+  "conditions": [],
   "deactivated": null,
   "severity": "Violation",
   "messages": [],

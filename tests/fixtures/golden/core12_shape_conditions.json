@@ -1,0 +1,79 @@
+[
+  {
+    "id": {
+      "BlankNode": {
+        "scope": "urn:shapes",
+        "label": "node"
+      }
+    },
+    "targets": [],
+    "components": [],
+    "property_shapes": [],
+    "conditions": [
+      {
+        "BlankNode": {
+          "scope": "urn:shapes",
+          "label": "eligible"
+        }
+      },
+      {
+        "Iri": "urn:condition"
+      }
+    ],
+    "deactivated": null,
+    "severity": "Violation",
+    "messages": [],
+    "annotations": {
+      "intents": [],
+      "agent_instructions": [],
+      "code_identifier": null,
+      "code_type": null,
+      "units": []
+    },
+    "rules": [],
+    "order": null
+  },
+  {
+    "id": {
+      "BlankNode": {
+        "scope": "urn:shapes",
+        "label": "property"
+      }
+    },
+    "path": {
+      "Predicate": "urn:path"
+    },
+    "path_node": null,
+    "targets": [],
+    "components": [],
+    "property_shapes": [],
+    "conditions": [
+      {
+        "BlankNode": {
+          "scope": "urn:shapes",
+          "label": "eligible"
+        }
+      },
+      {
+        "Iri": "urn:condition"
+      }
+    ],
+    "deactivated": null,
+    "severity": "Violation",
+    "names": [],
+    "descriptions": [],
+    "order": null,
+    "values": null,
+    "default_value": null,
+    "messages": [],
+    "annotations": {
+      "intents": [],
+      "agent_instructions": [],
+      "code_identifier": null,
+      "code_type": null,
+      "units": []
+    },
+    "rules": [],
+    "group": null
+  }
+]
