@@ -34,6 +34,10 @@ pub struct PropertyShape<
     pub components: Vec<Component<Value, Count, Flags, Pattern, Named>>,
     /// IRI or blank-node references to nested property shapes.
     pub property_shapes: Vec<Value>,
+    /// `sh:condition` shape references (Core WD 26 November 2026, section 3.1.7).
+    /// Consumers check every condition against the focus node, including for
+    /// property shapes. These are declarations, not evaluation results.
+    pub conditions: Vec<Value>,
     /// The `sh:deactivated` node expression (SHACL 1.2 Core, Working Draft 16
     /// November 2026, section 3.1.6). `None` when absent; the consumer
     /// evaluates the expression, whose only output node must be `true` or `false`.
@@ -73,6 +77,7 @@ impl<Value, Count, Flags, Pattern, Named> PropertyShape<Value, Count, Flags, Pat
             targets: Vec::new(),
             components: Vec::new(),
             property_shapes: Vec::new(),
+            conditions: Vec::new(),
             deactivated: None,
             severity: Severity::default(),
             names: Vec::new(),
@@ -85,6 +90,13 @@ impl<Value, Count, Flags, Pattern, Named> PropertyShape<Value, Count, Flags, Pat
             rules: Vec::new(),
             group: None,
         }
+    }
+
+    /// Add a `sh:condition` reference, retaining its caller-owned RDF identity.
+    #[must_use]
+    pub fn with_condition(mut self, condition: Value) -> Self {
+        self.conditions.push(condition);
+        self
     }
 
     /// Add a constraint component.

@@ -213,7 +213,7 @@ pub(super) const MODELLED: &[(&str, &str)] = &[
     ("object", "TripleRule::object"),
     (
         "condition",
-        "ShaclRule::conditions, inference::RuleMetadata::conditions",
+        "NodeShape::conditions, PropertyShape::conditions, ShaclRule::conditions, inference::RuleMetadata::conditions",
     ),
     // SHACL 1.2 Inference Rules.
     ("RuleSet", "inference::RuleSet"),
