@@ -3,7 +3,9 @@ updates:
   - package-ecosystem: cargo
     directory: /
     schedule:
-      interval: daily
+      interval: cron
+      cronjob: "28 0 * * *"
+      timezone: Etc/UTC
     allow:
       - dependency-type: all
     groups:
@@ -19,7 +21,9 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: cron
+      cronjob: "28 0 * * *"
+      timezone: Etc/UTC
     commit-message:
       prefix: ci
       include: scope
