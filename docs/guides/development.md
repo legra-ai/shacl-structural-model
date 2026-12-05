@@ -34,8 +34,8 @@ Property tests exercise combinations of generic values and components.
 
 ## Verify the documentation site
 
-The existing shared GraphArch Pages workflow builds the repository. Use its
-pinned GraphArch release for local publication checks:
+The shared GraphArch Pages workflow uses the latest published stable release.
+Use that release for local publication checks:
 
 ```sh
 grapharch build --offline --strict --output /tmp/shacl-model-docs -- .
