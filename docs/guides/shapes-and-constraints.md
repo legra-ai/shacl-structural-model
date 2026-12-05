@@ -40,10 +40,11 @@ the consumer.
 
 
 ```rust
+use iri_rfc3987::Iri;
 use shacl_structural_model::{Component, NamedOrList, NodeKind, NodeKindParameter};
 
-let datatype: Component<String, u64, String, String, String> =
-    Component::Datatype(NamedOrList::List(vec!["https://example.org/Text".into(), "https://example.org/Label".into()]));
+let datatype: Component<&str, u64, &str, &str, Iri<&str>> =
+    Component::Datatype(NamedOrList::List(vec![Iri::parse("https://example.org/Text").unwrap(), Iri::parse("https://example.org/Label").unwrap()]));
 assert_eq!(datatype.display_value(), "(Text, Label)");
 let kinds = NodeKindParameter::try_list(vec![NodeKind::Iri, NodeKind::Literal]).unwrap();
 assert!(kinds.is_list());

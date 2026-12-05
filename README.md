@@ -19,9 +19,14 @@ executes it or implements a complete SHACL standard.
 ## Start with a declaration
 
 ```rust
-use shacl_structural_model::{Component, DefaultTerm, NodeKind, NodeShape};
+use iri_rfc3987::Iri;
+use rdf_structural_model::Term;
+use shacl_structural_model::{Component, NodeKind, NodeShape};
 
-let shape = NodeShape::<DefaultTerm>::new(DefaultTerm::iri("urn:shape".parse().unwrap()))
+type Value = Term<&'static str>;
+type Shape = NodeShape<Value, Value, Value, Value, Iri<&'static str>>;
+
+let shape = Shape::new(Term::iri(Iri::parse("urn:shape").unwrap()))
     .with_component(Component::NodeKind(NodeKind::Iri.into()));
 assert_eq!(shape.components[0].kind_name(), "nodeKind");
 ```
