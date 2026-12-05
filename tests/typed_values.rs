@@ -94,16 +94,24 @@ fn severities_sort_from_most_to_least_severe() {
 fn value_types_sort_canonically() {
     let mut components: Vec<Component<String>> = vec![
         Component::MinCount("2".to_owned()),
-        Component::Class("urn:b".parse().unwrap()),
+        Component::Class(shacl_structural_model::NamedOrList::One(
+            "urn:b".parse().unwrap(),
+        )),
         Component::MinCount("1".to_owned()),
-        Component::Class("urn:a".parse().unwrap()),
+        Component::Class(shacl_structural_model::NamedOrList::One(
+            "urn:a".parse().unwrap(),
+        )),
     ];
     components.sort();
     assert_eq!(
         components,
         [
-            Component::Class("urn:a".parse().unwrap()),
-            Component::Class("urn:b".parse().unwrap()),
+            Component::Class(shacl_structural_model::NamedOrList::One(
+                "urn:a".parse().unwrap()
+            )),
+            Component::Class(shacl_structural_model::NamedOrList::One(
+                "urn:b".parse().unwrap()
+            )),
             Component::MinCount("1".to_owned()),
             Component::MinCount("2".to_owned()),
         ]

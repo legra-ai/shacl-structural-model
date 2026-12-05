@@ -66,8 +66,12 @@ fn lexical_named_roles_roundtrip_through_nested_shapes_rules_and_parameter_owner
             .with_target(Target::Class(named(lexical)))
             .with_target(Target::SubjectsOf(named(lexical)))
             .with_target(Target::ObjectsOf(named(lexical)))
-            .with_component(Constraint::Class(named(lexical)))
-            .with_component(Constraint::Datatype(named(lexical)))
+            .with_component(Constraint::Class(shacl_structural_model::NamedOrList::One(
+                named(lexical),
+            )))
+            .with_component(Constraint::Datatype(
+                shacl_structural_model::NamedOrList::One(named(lexical)),
+            ))
             .with_component(Constraint::Closed {
                 closedness: Closedness::ByTypes,
                 ignored_properties: vec![named(lexical)],
@@ -93,9 +97,9 @@ fn lexical_named_roles_roundtrip_through_nested_shapes_rules_and_parameter_owner
                 named(lexical),
             ])));
         let mut parameter = Declaration::new("parameter".to_owned(), named(lexical));
-        parameter
-            .components
-            .push(Constraint::Datatype(named(lexical)));
+        parameter.components.push(Constraint::Datatype(
+            shacl_structural_model::NamedOrList::One(named(lexical)),
+        ));
         let mut custom = Custom::new(named(lexical));
         custom.parameters.push(parameter.clone());
         node.components.push(Constraint::Custom(CustomConstraint {
