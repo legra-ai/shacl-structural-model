@@ -67,7 +67,44 @@ from `Value`. Construction does not require conversion, cloning, display or
 Serde traits. Display alone requires `Named: AsRef<str>`. Serialization and
 checked loading use the selected named type's Serde contract; the strict
 `Iri<String>` default continues to reject relative and invalid IRI strings.
-Severity retains its independent checked IRI contract.
+`Severity::Custom` retains an independent checked `Iri<String>` and owns its
+IRI text; selecting borrowed `Named` does not change that field.
+
+## Borrowed text and lifetimes
+
+`DefaultTerm` re-exports `Term`, whose default text type is `String`.
+`NodeShape<Term<&str>>` changes the RDF-valued roles but leaves the fifth
+`Named` role at `Iri<String>`. Select both explicitly when retaining borrowed
+source bytes:
+
+```rust
+use iri_rfc3987::Iri;
+use rdf_structural_model::Term;
+use shacl_structural_model::{NodeShape, ShaclPath, Target};
+
+type Shape<'a> = NodeShape<Term<&'a str>, Term<&'a str>, Term<&'a str>, Term<&'a str>, Iri<&'a str>>;
+
+let source = String::from("https://example.org/Person");
+let iri = Iri::parse(source.as_str()).expect("valid absolute IRI");
+let shape = Shape::new(Term::iri(iri.clone())).with_target(Target::Class(iri));
+let path = ShaclPath::Predicate(Iri::parse(source.as_str()).unwrap());
+assert_eq!(path.to_string(), "Person");
+assert_eq!(shape.targets.len(), 1);
+```
+
+The caller owns `source`; every borrowed declaration must be dropped before
+that buffer is dropped or mutated. String literals instead provide `&'static str`
+for declarations that can live independently of an input buffer. The same
+checked `Iri::parse` validates either lifetime at runtime and retains the
+provided string slice without copying its IRI bytes. `parse()` through
+`FromStr` can infer the owned `Iri<String>` form; prefer the explicit borrowed
+constructor in borrowed examples.
+
+Use owned defaults when declarations must outlive their input, or choose a
+shared/opaque representation suited to your adapter. Borrowing text does not
+make the whole model allocation-free: vectors, boxed expressions and owned
+lexical helper types still allocate. `Severity::Custom` specifically owns a
+checked `Iri<String>` independently of the generic named role.
 
 ## Checked values, errors and ordering
 

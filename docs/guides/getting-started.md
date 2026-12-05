@@ -26,22 +26,28 @@ other shared semantic-model dependencies. The default RDF values come from
 
 ```rust
 use iri_rfc3987::Iri;
-use rdf_structural_model::{BlankNodeId, Literal};
-use shacl_structural_model::{Component, DefaultTerm, NodeShape, PropertyShape, ShaclPath, Target};
+use rdf_structural_model::{BlankNodeId, Literal, LiteralFacets, LiteralMetadata, Term};
+use shacl_structural_model::{Component, NodeShape, PropertyShape, ShaclPath, Target};
 
-let person: Iri<String> = "https://example.org/Person".parse().expect("valid IRI");
-let name: Iri<String> = "https://example.org/name".parse().expect("valid IRI");
+type Value = Term<&'static str>;
+type Named = Iri<&'static str>;
+type Shape = NodeShape<Value, Value, Value, Value, Named>;
+type Property = PropertyShape<Value, Value, Value, Value, Named>;
 
-let name_shape = PropertyShape::<DefaultTerm>::new(
-    DefaultTerm::BlankNode(BlankNodeId::try_new("urn:shapes:source".parse().unwrap(), "nameShape".to_owned()).unwrap()),
+let person = Iri::parse("https://example.org/Person").expect("valid IRI");
+let name = Iri::parse("https://example.org/name").expect("valid IRI");
+let scope = Iri::parse("urn:shapes:source").unwrap();
+let integer = Iri::parse("http://www.w3.org/2001/XMLSchema#integer").unwrap();
+let count = Literal::try_new("1", LiteralMetadata::new(integer, LiteralFacets::None)).unwrap();
+
+let name_shape = Property::new(
+    Term::BlankNode(BlankNodeId::try_new(scope, "nameShape").unwrap()),
     ShaclPath::Predicate(name),
 )
-.with_component(Component::MinCount(DefaultTerm::literal(
-    Literal::typed("1", "http://www.w3.org/2001/XMLSchema#integer".parse().unwrap()).unwrap(),
-)));
+.with_component(Component::MinCount(Term::literal(count)));
 
-let person_shape = NodeShape::<DefaultTerm>::new(
-    DefaultTerm::iri("https://example.org/PersonShape".parse().expect("valid IRI")),
+let person_shape = Shape::new(
+    Term::iri(Iri::parse("https://example.org/PersonShape").expect("valid IRI")),
 )
 .with_target(Target::Class(person))
 .with_property_shape(name_shape.id.clone());
@@ -51,6 +57,14 @@ assert_eq!(name_shape.components[0].kind_name(), "minCount");
 ```
 
 
+The aliases select borrowed text for both RDF values and the independent named
+role. Setting only `NodeShape<Term<&str>>` leaves `Named` at its owned
+`Iri<String>` default. Here the literal text, datatype, scope, label and named
+IRIs all borrow static source bytes. `Iri::parse` validates at runtime; static
+text does not imply compile-time validation. Shape vectors still allocate.
+See [Values and identity](values-and-identity.md#borrowed-text-and-lifetimes)
+for runtime borrowing and the owned defaults.
+
 ## Read the declaration
 
 `NodeShape` identifies the shape and carries its targets, constraints, property
@@ -59,7 +73,7 @@ path. The example links the two shapes by identity; the model does not put them
 in a global schema or look up the referenced property shape.
 
 Use IRI identifiers for named resources and scoped blank-node identifiers for
-anonymous shapes. `DefaultTerm` also retains typed, language-tagged, directional
+anonymous shapes. `Term` also retains typed, language-tagged, directional
 and triple terms. A term being representable does not establish that an execution
 engine supports it in a specific SHACL position.
 

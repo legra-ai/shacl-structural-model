@@ -79,17 +79,19 @@ mod tests {
     }
 
     /// ```
-    /// use shacl_structural_model::{Component, DefaultTerm, NodeShape, ShaclPath, Target};
+    /// use iri_rfc3987::Iri;
+    /// use rdf_structural_model::Term;
+    /// use shacl_structural_model::{Component, NamedOrList, NodeShape, ShaclPath, Target};
     ///
-    /// let person = "https://example.org/Person".parse().expect("valid IRI");
-    /// let shape = NodeShape::<DefaultTerm>::new(
-    ///     DefaultTerm::iri("https://example.org/PersonShape".parse().expect("valid IRI")),
-    /// )
-    /// .with_target(Target::Class(person.clone()))
-    /// .with_component(Component::Class(shacl_structural_model::NamedOrList::One(person)));
+    /// type Value = Term<&'static str>;
+    /// type Shape = NodeShape<Value, Value, Value, Value, Iri<&'static str>>;
+    /// let person = Iri::parse("https://example.org/Person").expect("valid IRI");
+    /// let shape = Shape::new(Term::iri(Iri::parse("https://example.org/PersonShape").unwrap()))
+    ///     .with_target(Target::Class(person.clone()))
+    ///     .with_component(Component::Class(NamedOrList::One(person)));
     ///
     /// assert_eq!(shape.components[0].kind_name(), "class");
-    /// assert_eq!(ShaclPath::Predicate("https://example.org/name".parse().unwrap()).to_string(), "name");
+    /// assert_eq!(ShaclPath::Predicate(Iri::parse("https://example.org/name").unwrap()).to_string(), "name");
     /// ```
     #[test]
     fn doctest_anchor() {}

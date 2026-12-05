@@ -77,16 +77,19 @@ remain consumer-owned.
 ## Build and inspect an expression
 
 ```rust
+use iri_rfc3987::Iri;
 use shacl_structural_model::{ExpressionForm, FunctionName, NodeExpression, ShaclPath, vocabulary};
 
-let path: NodeExpression<String> = NodeExpression::try_new(ExpressionForm::PathValues {
-    path: ShaclPath::Predicate("urn:name".parse().unwrap()),
-    path_node: Some("path-source".to_owned()),
+type Expression<'a> = NodeExpression<&'a str, Iri<&'a str>>;
+
+let path: Expression<'static> = NodeExpression::try_new(ExpressionForm::PathValues {
+    path: ShaclPath::Predicate(Iri::parse("urn:name").unwrap()),
+    path_node: Some("path-source"),
     focus_node: Some(Box::new(NodeExpression::focus_node())),
 }).unwrap();
 assert_eq!(path.function_name(), FunctionName::BuiltIn(vocabulary::PATH_VALUES_EXPRESSION));
 let encoded = serde_json::to_vec(&path).unwrap();
-assert_eq!(serde_json::from_slice::<NodeExpression<String>>(&encoded).unwrap(), path);
+assert_eq!(serde_json::from_slice::<Expression<'_>>(&encoded).unwrap(), path);
 ```
 
 ## Consumer responsibilities
