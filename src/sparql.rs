@@ -85,11 +85,11 @@ pub struct PrefixDeclarations<Value = crate::DefaultTerm> {
     Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
 )]
 #[serde(deny_unknown_fields)]
-pub struct ResultAnnotation<Value = crate::DefaultTerm> {
+pub struct ResultAnnotation<Value = crate::DefaultTerm, Named = Iri<String>> {
     /// The annotation resource's IRI or blank node.
     pub id: Value,
     /// The `sh:annotationProperty` IRI.
-    pub property: Iri<String>,
+    pub property: Named,
     /// The optional `sh:annotationVarName` literal.
     pub variable: Option<Value>,
     /// Constant `sh:annotationValue` terms.
@@ -118,7 +118,7 @@ pub struct SparqlConstraint<Value = crate::DefaultTerm, Named = Iri<String>> {
     /// RDF `sh:message` literals, including any language tags.
     pub messages: Vec<Value>,
     /// Result annotation declarations.
-    pub annotations: Vec<ResultAnnotation<Value>>,
+    pub annotations: Vec<ResultAnnotation<Value, Named>>,
 }
 
 impl<Value, Named> SparqlConstraint<Value, Named> {
@@ -147,7 +147,7 @@ impl<Value, Named> SparqlConstraint<Value, Named> {
     Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
 )]
 #[serde(deny_unknown_fields)]
-pub struct SparqlValidator<Value = crate::DefaultTerm> {
+pub struct SparqlValidator<Value = crate::DefaultTerm, Named = Iri<String>> {
     /// The validator's IRI or blank node.
     pub id: Value,
     /// The ASK or SELECT query declaration.
@@ -155,10 +155,10 @@ pub struct SparqlValidator<Value = crate::DefaultTerm> {
     /// RDF `sh:message` literals.
     pub messages: Vec<Value>,
     /// Result annotation declarations.
-    pub annotations: Vec<ResultAnnotation<Value>>,
+    pub annotations: Vec<ResultAnnotation<Value, Named>>,
 }
 
-impl<Value> SparqlValidator<Value> {
+impl<Value, Named> SparqlValidator<Value, Named> {
     /// Create a validator with no messages or annotations.
     #[must_use]
     pub fn new(id: Value, query: SparqlSelectOrAsk<Value>) -> Self {

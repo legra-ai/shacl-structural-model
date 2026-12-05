@@ -30,11 +30,11 @@ pub struct CustomConstraintComponent<
     /// Parameter declarations in caller order; no ordering is evaluated here.
     pub parameters: Vec<Parameter<Value, Count, Flags, Pattern, Named>>,
     /// Generic `sh:validator` declarations.
-    pub validators: Vec<SparqlValidator<Value>>,
+    pub validators: Vec<SparqlValidator<Value, Named>>,
     /// `sh:nodeValidator` declarations.
-    pub node_validators: Vec<SparqlValidator<Value>>,
+    pub node_validators: Vec<SparqlValidator<Value, Named>>,
     /// `sh:propertyValidator` declarations.
-    pub property_validators: Vec<SparqlValidator<Value>>,
+    pub property_validators: Vec<SparqlValidator<Value, Named>>,
     /// RDF `sh:labelTemplate` literals.
     pub label_templates: Vec<Value>,
 }
