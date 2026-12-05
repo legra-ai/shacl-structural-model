@@ -81,6 +81,9 @@ pub struct PrefixDeclarations<Value = crate::DefaultTerm> {
 }
 
 /// An AF `sh:resultAnnotation` declaration on a constraint or validator.
+///
+/// `Named` retains the caller's named-node representation, including borrowed
+/// IRIs. Construction does not convert the annotation property to owned text.
 #[derive(
     Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
 )]
@@ -143,6 +146,8 @@ impl<Value, Named> SparqlConstraint<Value, Named> {
 }
 
 /// A SPARQL validator attached to a custom constraint component.
+///
+/// Result annotation properties retain the enclosing component's `Named` type.
 #[derive(
     Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
 )]
