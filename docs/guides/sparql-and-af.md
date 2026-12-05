@@ -31,18 +31,25 @@ Implicit class targets and custom target-type identifiers use the caller's
 RDF value type, preserving blank-node identity as well as named resources.
 
 ```rust
-use shacl_structural_model::{Component, DefaultTerm, NodeShape, SparqlConstraint, SparqlQuery};
+use iri_rfc3987::Iri;
+use rdf_structural_model::{BlankNodeId, Literal, LiteralFacets, LiteralMetadata, Term};
+use shacl_structural_model::{Component, NodeShape, SparqlConstraint, SparqlQuery};
 
-use rdf_structural_model::{BlankNodeId, Literal};
+type Value = Term<&'static str>;
+type Shape = NodeShape<Value, Value, Value, Value, Iri<&'static str>>;
 
-let blank = |label: &str| DefaultTerm::BlankNode(
-    BlankNodeId::try_new("urn:shapes:source".parse().unwrap(), label.to_owned()).unwrap()
+let blank = |label: &'static str| Term::BlankNode(
+    BlankNodeId::try_new(Iri::parse("urn:shapes:source").unwrap(), label).unwrap()
 );
-let query = SparqlQuery::new(DefaultTerm::literal(Literal::string(
+let query_text = Literal::try_new(
     "SELECT $this WHERE { $this ex:status ex:Invalid }",
-)))
-.with_prefixes(blank("prefixes"));
-let shape = NodeShape::<DefaultTerm>::new(blank("shape"))
+    LiteralMetadata::new(
+        Iri::parse("http://www.w3.org/2001/XMLSchema#string").unwrap(),
+        LiteralFacets::None,
+    ),
+).unwrap();
+let query = SparqlQuery::new(Term::literal(query_text)).with_prefixes(blank("prefixes"));
+let shape = Shape::new(blank("shape"))
     .with_component(Component::Sparql(Box::new(
         SparqlConstraint::new(blank("constraint"), query),
     )));

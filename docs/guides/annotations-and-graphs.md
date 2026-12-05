@@ -48,6 +48,11 @@ individual constraint triple.
 
 ## Severity and reports
 
+Custom severity IRIs use checked owned `Iri<String>` independently of the
+shape's generic `Named` role. Borrowing named paths and classes does not make
+custom severity text borrowed.
+
+
 `Severity` represents Violation, Warning, Info, Debug, Trace and a checked custom
 IRI. Standard severities sort from most to least severe. The model classifies
 Debug and Trace as non-violation messages and does not assign a standard policy
