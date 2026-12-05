@@ -94,3 +94,6 @@ mod tests {
     #[test]
     fn doctest_anchor() {}
 }
+
+#[cfg(doctest)]
+mod documentation_tests;

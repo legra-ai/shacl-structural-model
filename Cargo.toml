@@ -15,6 +15,7 @@ categories = ["data-structures", "encoding"]
 include = [
     "Cargo.toml",
     "README.md",
+    "docs/guides/*.md",
     "LICENSE-APACHE",
     "LICENSE-MIT",
     "build.rs",

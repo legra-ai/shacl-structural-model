@@ -13,7 +13,7 @@ def main():
     package = manifest["package"]
     stem = f"{package['name']}-{package['version']}"
     tests = subprocess.check_output(
-        ["git", "ls-files", "tests/"], cwd=root, text=True
+        ["git", "ls-files", "tests/", "docs/guides/"], cwd=root, text=True
     ).splitlines()
     if not tests:
         raise RuntimeError("No tracked integration tests found")
@@ -31,7 +31,7 @@ def main():
             members = set(archive.getnames())
             missing = [name for name in tests if f"{stem}/{name}" not in members]
             if missing:
-                raise RuntimeError(f"Published archive omits tests: {', '.join(missing)}")
+                raise RuntimeError(f"Published archive omits tests or guides: {', '.join(missing)}")
             archive.extractall(target / "unpacked", filter="data")
 
         # Execute from the extracted archive, with no repository test sources.

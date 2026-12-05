@@ -1,0 +1,3 @@
+# Public guides describe the library; operational and historical notes stay in Git.
+AGENT-*.md
+docs/decisions/
