@@ -4,8 +4,8 @@ use iri_rfc3987::Iri;
 
 use super::{Closedness, NamedOrList};
 use crate::{
-    CustomConstraint, ExpressionConstraint, LanguageTag, NodeExpression, NodeKind, ShaclPath,
-    SparqlConstraint,
+    CustomConstraint, ExpressionConstraint, LanguageTag, NodeExpression, NodeKindParameter,
+    ShaclPath, SparqlConstraint,
 };
 
 /// The default value type used by [`Component`].
@@ -36,12 +36,14 @@ pub enum Component<
     Pattern = Value,
     Named = Iri<String>,
 > {
-    /// `sh:class` — the value must be an instance of the class.
-    Class(Named),
-    /// `sh:datatype` — the value must have the given datatype.
-    Datatype(Named),
-    /// `sh:nodeKind` — the value must have the given RDF node kind.
-    NodeKind(NodeKind),
+    /// `sh:class` — the value must be an instance of any selected class.
+    /// The single/list forms follow SHACL 1.2 Core, 4 December 2026, section 6.10.1.1.
+    Class(NamedOrList<Named>),
+    /// `sh:datatype` — the value must have one of the selected datatypes.
+    /// SHACL 1.2 Core, 4 December 2026, section 6.10.1.2.
+    Datatype(NamedOrList<Named>),
+    /// `sh:nodeKind` — the value must match one of the selected RDF node kinds.
+    NodeKind(NodeKindParameter),
     /// `sh:minCount`.
     MinCount(Count),
     /// `sh:maxCount`.

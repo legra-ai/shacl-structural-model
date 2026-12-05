@@ -23,14 +23,15 @@ fn language() -> impl Strategy<Value = LanguageTag> {
 
 fn component() -> impl Strategy<Value = Component> {
     prop_oneof![
-        iri().prop_map(Component::Class),
+        named_or_list().prop_map(Component::Class),
+        named_or_list().prop_map(Component::Datatype),
         prop::sample::select(vec![
             NodeKind::Iri,
             NodeKind::Literal,
             NodeKind::BlankNodeOrIri,
             NodeKind::TripleTerm
         ])
-        .prop_map(Component::NodeKind),
+        .prop_map(|kind| Component::NodeKind(kind.into())),
         term().prop_map(Component::MinCount),
         (term(), prop::option::of(term()))
             .prop_map(|(pattern, flags)| Component::Pattern { pattern, flags }),

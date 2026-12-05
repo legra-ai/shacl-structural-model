@@ -7,6 +7,8 @@ use std::fmt;
 pub enum LexicalRole {
     /// A `sh:nodeKind` value, one of the seven SHACL node-kind IRIs.
     NodeKindIri,
+    /// One of the four primitive kinds allowed in a `sh:nodeKind` list.
+    NodeKindListMember,
     /// A `sh:severity` value, a standard or application-defined absolute IRI.
     SeverityIri,
     /// A `sh:languageIn` member, an RFC 4647 basic language range.
@@ -19,6 +21,7 @@ impl fmt::Display for LexicalRole {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str(match self {
             Self::NodeKindIri => "SHACL node kind IRI",
+            Self::NodeKindListMember => "primitive SHACL node kind list member",
             Self::SeverityIri => "SHACL severity IRI",
             Self::LanguageTag => "RFC 4647 basic language range",
             Self::CodeIdentifier => "SHACL code identifier",

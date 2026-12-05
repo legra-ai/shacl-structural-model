@@ -16,6 +16,7 @@ mod language_tag;
 mod local_name;
 mod node_expression;
 mod node_kind;
+mod node_kind_parameter;
 mod node_shape;
 mod parameter;
 mod path;
@@ -42,6 +43,7 @@ pub use node_expression::{
     SparqlExpressionText, SparqlFunction, VariableName,
 };
 pub use node_kind::NodeKind;
+pub use node_kind_parameter::NodeKindParameter;
 pub use node_shape::CORE_DRAFT;
 pub use node_shape::NodeShape;
 pub use parameter::{Parameter, ParameterValues};
@@ -84,7 +86,7 @@ mod tests {
     ///     DefaultTerm::iri("https://example.org/PersonShape".parse().expect("valid IRI")),
     /// )
     /// .with_target(Target::Class(person.clone()))
-    /// .with_component(Component::Class(person));
+    /// .with_component(Component::Class(shacl_structural_model::NamedOrList::One(person)));
     ///
     /// assert_eq!(shape.components[0].kind_name(), "class");
     /// assert_eq!(ShaclPath::Predicate("https://example.org/name".parse().unwrap()).to_string(), "name");
@@ -92,3 +94,6 @@ mod tests {
     #[test]
     fn doctest_anchor() {}
 }
+
+#[cfg(doctest)]
+mod documentation_tests;

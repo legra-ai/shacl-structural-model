@@ -54,3 +54,21 @@ impl<'a, Named> IntoIterator for &'a NamedOrList<Named> {
         self.iter()
     }
 }
+
+impl<Named: AsRef<str>> std::fmt::Display for NamedOrList<Named> {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::One(named) => formatter.write_str(&crate::local_name(named)),
+            Self::List(members) => {
+                formatter.write_str("(")?;
+                for (index, member) in members.iter().enumerate() {
+                    if index != 0 {
+                        formatter.write_str(", ")?;
+                    }
+                    formatter.write_str(&crate::local_name(member))?;
+                }
+                formatter.write_str(")")
+            }
+        }
+    }
+}
