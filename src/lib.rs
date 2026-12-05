@@ -87,7 +87,7 @@ mod tests {
     /// type Shape = NodeShape<Value, Value, Value, Value, Iri<&'static str>>;
     /// let person = Iri::parse("https://example.org/Person").expect("valid IRI");
     /// let shape = Shape::new(Term::iri(Iri::parse("https://example.org/PersonShape").unwrap()))
-    ///     .with_target(Target::Class(person.clone()))
+    ///     .with_target(Target::Class(person))
     ///     .with_component(Component::Class(NamedOrList::One(person)));
     ///
     /// assert_eq!(shape.components[0].kind_name(), "class");

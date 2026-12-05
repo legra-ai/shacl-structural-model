@@ -86,7 +86,7 @@ type Shape<'a> = NodeShape<Term<&'a str>, Term<&'a str>, Term<&'a str>, Term<&'a
 
 let source = String::from("https://example.org/Person");
 let iri = Iri::parse(source.as_str()).expect("valid absolute IRI");
-let shape = Shape::new(Term::iri(iri.clone())).with_target(Target::Class(iri));
+let shape = Shape::new(Term::iri(iri)).with_target(Target::Class(iri));
 let path = ShaclPath::Predicate(Iri::parse(source.as_str()).unwrap());
 assert_eq!(path.to_string(), "Person");
 assert_eq!(shape.targets.len(), 1);
