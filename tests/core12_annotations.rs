@@ -123,7 +123,9 @@ fn triple_term_is_the_seventh_node_kind_and_keeps_earlier_indexes() {
     assert_eq!(postcard::to_allocvec(&NodeKind::Iri).unwrap(), [0]);
     assert_eq!(postcard::to_allocvec(&NodeKind::IriOrLiteral).unwrap(), [5]);
     assert_eq!(postcard::to_allocvec(&NodeKind::TripleTerm).unwrap(), [6]);
-    golden::round_trip(&Component::<DefaultTerm>::NodeKind(NodeKind::TripleTerm));
+    golden::round_trip(&Component::<DefaultTerm>::NodeKind(
+        NodeKind::TripleTerm.into(),
+    ));
 }
 
 #[test]

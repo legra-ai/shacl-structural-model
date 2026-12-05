@@ -17,8 +17,8 @@ impl<
     #[must_use]
     pub fn display_value(&self) -> String {
         match self {
-            Self::Class(iri) | Self::Datatype(iri) => crate::local_name(iri),
-            Self::NodeKind(kind) => format!("{kind:?}"),
+            Self::Class(named) | Self::Datatype(named) => named.to_string(),
+            Self::NodeKind(kind) => kind.to_string(),
             Self::MinCount(count)
             | Self::MaxCount(count)
             | Self::MinLength(count)

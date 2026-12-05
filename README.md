@@ -505,3 +505,20 @@ Licensed under either of:
 - MIT License
 
 at your option.
+
+## Type parameter alternatives
+
+`Component::Class` and `Component::Datatype` retain either a single named value
+or a list through `NamedOrList<Named>`. Members of one list are alternatives;
+separate class component declarations remain conjunctive. `NodeKindParameter`
+retains the same single/list distinction and checks that lists contain only the
+four primitive kinds, including `TripleTerm`. Composite node kinds remain valid
+only in the single form. Checked JSON and binary deserialization apply the same
+restriction as `try_list`. These declarations follow the
+[4 December 2026 Core draft, sections 6.10.1.1–3](https://www.w3.org/TR/2026/WD-shacl12-core-20261204/#core-components-value-type).
+
+Property-pair parameters such as `sh:equals` and `sh:disjoint` already carry
+`ShaclPath<Named>`; their list syntax describes a sequence path rather than a set
+of alternative named values. Loading and executing all these forms belongs to
+the consumer. This changes the class, datatype and node-kind component payloads
+and their serialized forms directly; no alternate decoder preserves the old form.
