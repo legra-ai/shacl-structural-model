@@ -4,8 +4,8 @@ use serde::{Deserialize, Serialize};
 use shacl_structural_model::{
     Closedness, Component, CustomConstraint, CustomConstraintComponent, ExpressionConstraint,
     ExpressionForm, NamedOrList, NodeExpression, NodeShape, Parameter, ParameterValues,
-    PropertyShape, RuleKind, ShaclFunction, ShaclPath, ShaclRule, SparqlQuery, SparqlSelectOrAsk,
-    SparqlTargetType, Target,
+    PropertyShape, ResultAnnotation, RuleKind, ShaclFunction, ShaclPath, ShaclRule,
+    SparqlConstraint, SparqlQuery, SparqlSelectOrAsk, SparqlTargetType, SparqlValidator, Target,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -110,6 +110,24 @@ fn lexical_named_roles_roundtrip_through_nested_shapes_rules_and_parameter_owner
             }],
         }));
         let query = SparqlQuery::new("SELECT ?this WHERE {}".to_owned());
+        let annotation = ResultAnnotation {
+            id: "annotation".to_owned(),
+            property: named(lexical),
+            variable: None,
+            values: vec![],
+        };
+        let mut constraint =
+            SparqlConstraint::<String, LexicalName>::new("constraint".to_owned(), query.clone());
+        constraint.annotations.push(annotation.clone());
+        let mut validator = SparqlValidator::new(
+            "validator".to_owned(),
+            SparqlSelectOrAsk::Select(query.clone()),
+        );
+        validator.annotations.push(annotation);
+        custom.validators.push(validator.clone());
+        custom.node_validators.push(validator.clone());
+        custom.property_validators.push(validator);
+        roundtrip(&constraint);
         let mut function = Function::new(named(lexical), SparqlSelectOrAsk::Select(query.clone()));
         function.return_type = Some(named(lexical));
         function.parameters.push(parameter.clone());
