@@ -12,10 +12,10 @@ def main():
     manifest = tomllib.loads((root / "Cargo.toml").read_text())
     package = manifest["package"]
     stem = f"{package['name']}-{package['version']}"
-    tests = subprocess.check_output(
+    sources = subprocess.check_output(
         ["git", "ls-files", "tests/", "docs/guides/"], cwd=root, text=True
     ).splitlines()
-    if not tests:
+    if not any(name.startswith("tests/") for name in sources):
         raise RuntimeError("No tracked integration tests found")
 
     with tempfile.TemporaryDirectory(prefix="shacl-model-package-") as directory:
@@ -29,7 +29,7 @@ def main():
         )
         with tarfile.open(target / "package" / f"{stem}.crate") as archive:
             members = set(archive.getnames())
-            missing = [name for name in tests if f"{stem}/{name}" not in members]
+            missing = [name for name in sources if f"{stem}/{name}" not in members]
             if missing:
                 raise RuntimeError(f"Published archive omits tests or guides: {', '.join(missing)}")
             archive.extractall(target / "unpacked", filter="data")
