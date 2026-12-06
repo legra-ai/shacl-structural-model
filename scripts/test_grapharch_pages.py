@@ -51,8 +51,8 @@ def violations(text):
         return errors + ["missing shared documentation job"]
     indent = len(job_match.group(1))
     documentation = block(jobs, "documentation", indent)
-    if not re.search(rf"(?m)^\s+uses:[ \t]*{re.escape(PUBLISHER)}@main(?:[ \t]+#[^\n]*)?[ \t]*$", documentation):
-        errors.append("documentation must use the latest shared publisher on main")
+    if not re.search(rf"(?m)^\s+uses:[ \t]*{re.escape(PUBLISHER)}@latest(?:[ \t]+#[^\n]*)?[ \t]*$", documentation):
+        errors.append("documentation must use the shared publisher at @latest")
     if not re.search(r"(?m)^\s+needs:[ \t]*(publication-contract|\[publication-contract\])[ \t]*$", documentation):
         errors.append("documentation must depend on the caller contract")
     if not re.search(r"(?m)^\s+deploy:[ \t]*true[ \t]*$", documentation):
@@ -87,7 +87,7 @@ class PublicationContract(unittest.TestCase):
     def test_frozen_publisher_references_are_rejected(self):
         for reference in ("a" * 40, "v0", "v0.2.52"):
             with self.subTest(reference=reference):
-                changed = self.workflow.replace(PUBLISHER + "@main", PUBLISHER + "@" + reference)
+                changed = self.workflow.replace(PUBLISHER + "@latest", PUBLISHER + "@" + reference)
                 self.assertNotEqual(changed, self.workflow)
                 self.assertTrue(violations(changed))
 
