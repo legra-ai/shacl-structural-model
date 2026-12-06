@@ -68,3 +68,13 @@ data and shapes graphs. `EntailmentDeclaration` records a requested regime;
 `IncompleteNode` and `IncompleteUriStart` retain data-graph incompleteness
 metadata. These records retain references, not graph contents. The consumer
 resolves links, imports, entailment support and incompleteness semantics.
+
+### Inference graph vocabulary role
+
+`GraphRole::InferenceGraph` retains the `sh:InferenceGraph` class declared by
+the [W3C working-group vocabulary, revision `eca5c924` of 3 December 2026](https://github.com/w3c/data-shapes/blob/eca5c9245f9c51d907d8bc2c08a7df4fd9dd149c/shacl12-vocabularies/shacl.ttl#L52-L58).
+It is a graph role, distinct from `RulesGraph`; `is_shapes_graph()` is false.
+`GraphTypeDeclaration` can carry it with a caller-owned graph identifier and
+round-trip it through JSON and Postcard. This is vocabulary-level representation;
+the December 4 Inference Rules draft does not explicitly name this class, and
+this model does not create, populate or execute an inference graph.

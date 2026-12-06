@@ -40,6 +40,7 @@ pub(super) const MODELLED: &[(&str, &str)] = &[
     ("description", "PropertyShape/Parameter::descriptions"),
     ("order", "*::order"),
     ("defaultValue", "PropertyShape::default_value"),
+    ("values", "PropertyShape::values"),
     ("nodeByExpression", "Component::NodeByExpression"),
     // Node kinds.
     ("NodeKind", "NodeKind"),
@@ -166,6 +167,18 @@ pub(super) const MODELLED: &[(&str, &str)] = &[
     ("returnType", "ShaclFunction::return_type"),
     // SHACL 1.2 node expressions and custom node-expression functions.
     ("NodeExpression", "NodeExpression"),
+    (
+        "IRIExpression",
+        "ExpressionForm::Constant (caller-owned IRI term)",
+    ),
+    (
+        "LiteralExpression",
+        "ExpressionForm::Constant (caller-owned literal term)",
+    ),
+    (
+        "TripleTermExpression",
+        "ExpressionForm::Constant (caller-owned triple term)",
+    ),
     ("NodeExpressionFunction", "FunctionName, ExpressionFunction"),
     ("NamedParameterExpression", "ExpressionForm::CustomNamed"),
     ("ListParameterExpression", "ExpressionForm::CustomList"),
@@ -231,6 +244,7 @@ pub(super) const MODELLED: &[(&str, &str)] = &[
     ),
     ("RulesEntailment", "graph::Entailment::Rules"),
     ("RulesGraph", "graph::GraphRole::RulesGraph"),
+    ("InferenceGraph", "graph::GraphRole::InferenceGraph"),
     ("sourceRule", "inference::InferenceAnnotation::SourceRule"),
     ("tempTriple", "inference::InferenceAnnotation::TempTriple"),
     ("SPARQLRuleTemplate", "inference::SparqlRuleTemplate"),
