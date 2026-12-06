@@ -59,6 +59,8 @@ pub const DATA_GRAPH_CLASS: &str = sh!("DataGraph");
 pub const SHAPES_GRAPH_CLASS: &str = sh!("ShapesGraph");
 /// `sh:RulesGraph`, the class of graphs in the rules-graph role (Inference Rules 5).
 pub const RULES_GRAPH_CLASS: &str = sh!("RulesGraph");
+/// `sh:InferenceGraph`, the inference-output graph class.
+pub const INFERENCE_GRAPH_CLASS: &str = sh!("InferenceGraph");
 /// `sh:shapesGraph`, a data graph's link to a shapes graph (Core 6.5).
 pub const SHAPES_GRAPH: &str = sh!("shapesGraph");
 /// `sh:dataGraph`, a shapes graph's link to a data graph (Core 6.6).
