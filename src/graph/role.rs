@@ -1,4 +1,4 @@
-//! `sh:Graph`, `sh:DataGraph`, `sh:ShapesGraph` and `sh:RulesGraph` typing.
+//! SHACL graph-role typing, including the working-group `sh:InferenceGraph` class.
 
 use iri_rfc3987::Iri;
 
@@ -17,6 +17,9 @@ pub enum GraphRole {
     ShapesGraph,
     /// `sh:RulesGraph`, a shapes graph that contains rules (Inference Rules section 5).
     RulesGraph,
+    /// `sh:InferenceGraph`, the inference-output graph role in the W3C
+    /// vocabulary revision `eca5c924` (3 December 2026).
+    InferenceGraph,
 }
 
 impl GraphRole {
@@ -28,10 +31,11 @@ impl GraphRole {
             Self::DataGraph => vocabulary::DATA_GRAPH_CLASS,
             Self::ShapesGraph => vocabulary::SHAPES_GRAPH_CLASS,
             Self::RulesGraph => vocabulary::RULES_GRAPH_CLASS,
+            Self::InferenceGraph => vocabulary::INFERENCE_GRAPH_CLASS,
         }
     }
 
-    /// The role for a class IRI, if it is one of the four graph classes.
+    /// The role for a class IRI, if it is a supported graph class.
     #[must_use]
     pub fn from_class_iri(iri: &str) -> Option<Self> {
         [
@@ -39,6 +43,7 @@ impl GraphRole {
             Self::DataGraph,
             Self::ShapesGraph,
             Self::RulesGraph,
+            Self::InferenceGraph,
         ]
         .into_iter()
         .find(|role| role.class_iri() == iri)

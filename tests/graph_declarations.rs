@@ -18,12 +18,26 @@ fn iri(local: &str) -> Iri<String> {
     format!("http://example.com/{local}").parse().unwrap()
 }
 
-const ROLES: [GraphRole; 4] = [
+const ROLES: [GraphRole; 5] = [
     GraphRole::Graph,
     GraphRole::DataGraph,
     GraphRole::ShapesGraph,
     GraphRole::RulesGraph,
+    GraphRole::InferenceGraph,
 ];
+
+#[test]
+fn inference_graph_role_retains_the_december_vocabulary_class() {
+    let class = "http://www.w3.org/ns/shacl#InferenceGraph";
+    assert_eq!(
+        GraphRole::from_class_iri(class),
+        Some(GraphRole::InferenceGraph)
+    );
+    assert_eq!(GraphRole::InferenceGraph.class_iri(), class);
+    assert!(!GraphRole::InferenceGraph.is_shapes_graph());
+    let record = GraphTypeDeclaration::new(iri("inferences"), GraphRole::InferenceGraph);
+    golden::round_trip(&record);
+}
 
 #[test]
 fn graph_roles_and_links_are_streamable_triples() {
