@@ -6,7 +6,7 @@ publish = false
 
 [workspace]
 
-[dependencies]
+[dev-dependencies]
 shacl-structural-model = { path = "__SHACL_ROOT__" }
 rdf-structural-model = "=0.7.9"
 iri-rfc3987 = "=0.3.11"
