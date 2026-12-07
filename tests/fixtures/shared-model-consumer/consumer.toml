@@ -8,8 +8,8 @@ publish = false
 
 [dev-dependencies]
 shacl-structural-model = { path = "__SHACL_ROOT__" }
-rdf-structural-model = "=0.7.9"
-iri-rfc3987 = "=0.3.11"
+rdf-structural-model = "=0.7.11"
+iri-rfc3987 = "=0.3.15"
 
 [lib]
 path = "consumer.rs"
