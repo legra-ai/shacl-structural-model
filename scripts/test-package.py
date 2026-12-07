@@ -34,6 +34,15 @@ def main():
                 raise RuntimeError(f"Published archive omits tests or guides: {', '.join(missing)}")
             archive.extractall(target / "unpacked", filter="data")
 
+        # Resolve and execute the retained downstream shared-type contract too.
+        consumer = "tests/fixtures/shared-model-consumer/Cargo.toml"
+        for source in [root, target / "unpacked" / stem]:
+            subprocess.run(
+                ["cargo", "test", "--manifest-path", str(source / consumer),
+                 "--target-dir", str(target / "consumer-build")],
+                cwd=source, check=True,
+            )
+
         # Execute from the extracted archive, with no repository test sources.
         unpacked = target / "unpacked" / stem
         for selection in ["--all-targets", "--doc"]:
