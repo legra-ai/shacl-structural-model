@@ -1,6 +1,8 @@
 """Verify the published archive includes and passes the repository test suite."""
 
+import json
 import pathlib
+import shutil
 import subprocess
 import tarfile
 import tempfile
@@ -34,11 +36,20 @@ def main():
                 raise RuntimeError(f"Published archive omits tests or guides: {', '.join(missing)}")
             archive.extractall(target / "unpacked", filter="data")
 
-        # Resolve and execute the retained downstream shared-type contract too.
-        consumer = "tests/fixtures/shared-model-consumer/Cargo.toml"
-        for source in [root, target / "unpacked" / stem]:
+        # Cargo excludes nested packages, so ship a consumer manifest template
+        # and materialize it outside each source tree before testing.
+        for label, source in [("checkout", root), ("archive", target / "unpacked" / stem)]:
+            fixture = source / "tests/fixtures/shared-model-consumer"
+            consumer = target / f"consumer-{label}"
+            consumer.mkdir()
+            manifest = (fixture / "consumer.toml").read_text().replace(
+                '"__SHACL_ROOT__"', json.dumps(str(source))
+            )
+            (consumer / "Cargo.toml").write_text(manifest)
+            shutil.copyfile(fixture / "consumer.lock", consumer / "Cargo.lock")
+            shutil.copyfile(fixture / "consumer.rs", consumer / "consumer.rs")
             subprocess.run(
-                ["cargo", "test", "--manifest-path", str(source / consumer),
+                ["cargo", "test", "--manifest-path", str(consumer / "Cargo.toml"),
                  "--target-dir", str(target / "consumer-build")],
                 cwd=source, check=True,
             )
