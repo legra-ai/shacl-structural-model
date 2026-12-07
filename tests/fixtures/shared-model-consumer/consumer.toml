@@ -1,0 +1,15 @@
+[package]
+name = "shacl-shared-model-consumer"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+shacl-structural-model = { path = "__SHACL_ROOT__" }
+rdf-structural-model = "=0.7.9"
+iri-rfc3987 = "=0.3.11"
+
+[lib]
+path = "consumer.rs"
