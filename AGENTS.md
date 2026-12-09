@@ -7,12 +7,13 @@ not suffice. Preserve accurate breaking-change markers and stop at the
 release-approval gate. Never approve an environment through owner credentials
 without that specific user authorization. Patch releases are fully automatic.
 
-## Alpha: patch-only releases
+## Patch-only automated releases
 
-This repository is in alpha. Every release is a patch release, features and
+Automated releases are always patch releases, features and
 breaking changes included: release planning and preparation both use
 `release-bump: patch`, which caps each releasable change at a patch, so
 releases publish automatically without a release-approval review. Keep
-breaking-change markers accurate. A minor or major release happens only when
-the owner explicitly calls for one; never request one. Do not add
+breaking-change markers accurate. Whether a minor or major release is needed is a
+manual decision the owner makes; automation and agents never make or request
+it. Do not add
 migrations or compatibility paths for hypothetical consumers.
