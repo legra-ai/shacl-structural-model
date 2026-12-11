@@ -486,9 +486,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-structural-model"
-version = "0.7.19"
+version = "0.7.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ef5a164cfa05c64f1f6842071ad37141a233b739cd2cd4a0ed1f2c1350f3243"
+checksum = "6807ce4d6aef2f5c45ad989b8c565a7621eeb3a619d8cad04a89a9780875a889"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
@@ -658,7 +658,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix",
  "windows-sys",
