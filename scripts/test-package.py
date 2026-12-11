@@ -13,6 +13,7 @@ def main():
     root = pathlib.Path(__file__).resolve().parent.parent
     manifest = tomllib.loads((root / "Cargo.toml").read_text())
     package = manifest["package"]
+    rdf_requirement = manifest["dependencies"]["rdf-structural-model"]
     stem = f"{package['name']}-{package['version']}"
     sources = subprocess.check_output(
         ["git", "ls-files", "tests/", "docs/guides/"], cwd=root, text=True
@@ -42,10 +43,13 @@ def main():
             fixture = source / "tests/fixtures/shared-model-consumer"
             consumer = target / f"consumer-{label}"
             consumer.mkdir()
-            manifest = (fixture / "consumer.toml").read_text().replace(
-                '"__SHACL_ROOT__"', json.dumps(str(source))
+            consumer_manifest = (
+                (fixture / "consumer.toml")
+                .read_text()
+                .replace('"__SHACL_ROOT__"', json.dumps(str(source)))
+                .replace('"__RDF_REQUIREMENT__"', json.dumps(rdf_requirement))
             )
-            (consumer / "Cargo.toml").write_text(manifest)
+            (consumer / "Cargo.toml").write_text(consumer_manifest)
             shutil.copyfile(fixture / "consumer.lock", consumer / "Cargo.lock")
             shutil.copyfile(fixture / "consumer.rs", consumer / "consumer.rs")
             subprocess.run(

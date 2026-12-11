@@ -30,7 +30,7 @@ doctest = true
 [dependencies]
 borrow-or-share = "=0.2.4"
 iri-rfc3987 = "=0.3.15"
-rdf-structural-model = "=0.7.11"
+rdf-structural-model = "=0.7.19"
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
 
