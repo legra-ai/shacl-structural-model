@@ -5,7 +5,7 @@
 [![CI](https://github.com/legra-ai/shacl-structural-model/actions/workflows/ci.yml/badge.svg)](https://github.com/legra-ai/shacl-structural-model/actions/workflows/ci.yml)
 [![License](https://img.shields.io/crates/l/shacl-structural-model.svg)](https://github.com/legra-ai/shacl-structural-model#license)
 
-Typed SHACL declarations for Rust applications, in alpha.
+Typed SHACL declarations for Rust applications.
 
 The crate represents node and property shapes, constraints, paths, targets,
 annotations, SPARQL/AF declarations, SHACL 1.2 node expressions and inference-rule

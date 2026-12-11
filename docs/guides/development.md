@@ -8,8 +8,7 @@ grapharch:
 
 # Development and verification
 
-The crate is in alpha. Its maintained public contract is the current source,
-checked constructors, Serde implementations, examples and retained regression
+Its maintained public contract is the current source, checked constructors, Serde implementations, examples and retained regression
 suite. Automatic releases use the repository's existing tested patch pipeline;
 minor and major releases require the owner's explicit instruction.
 
