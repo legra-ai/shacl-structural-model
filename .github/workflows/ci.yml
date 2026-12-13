@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@c6e9b6fd91f24484f2b0fbb7f6b9ae6fb8b3dea8
+      - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@e7eb4c4c2ae75496f6a0d92ad1db160f67bccd24
         id: release
         with:
           release-bump: patch
@@ -88,7 +88,7 @@ jobs:
           private-key: ${{ secrets.RELEASE_WRITER_APP_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ github.event.repository.name }}
-      - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@c6e9b6fd91f24484f2b0fbb7f6b9ae6fb8b3dea8
+      - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@e7eb4c4c2ae75496f6a0d92ad1db160f67bccd24
         id: release
         with:
           release-bump: patch
