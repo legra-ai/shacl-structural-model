@@ -18,7 +18,7 @@ application resolves references and decides what it can execute.
 cargo add shacl-structural-model
 ```
 
-The crate is in alpha. Select the release tested with your application and its
+Select the release tested with your application and its
 other shared semantic-model dependencies. The default RDF values come from
 `rdf-structural-model`, and named-only roles use checked `iri-rfc3987` IRIs.
 
