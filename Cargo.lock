@@ -239,9 +239,9 @@ dependencies = [
 
 [[package]]
 name = "iri-rfc3987"
-version = "0.3.15"
+version = "0.3.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ef2f667c3bd8372408290bc2acf15aef320901712d83ee523d55f1918a24ef7"
+checksum = "7dca6707edf2bde742df3cc281388da7e26247c76df7eca9b6b60b9b0a581bff"
 dependencies = [
  "borrow-or-share",
  "ref-cast",
@@ -431,9 +431,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-structural-model"
-version = "0.7.23"
+version = "0.7.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "13792034000c51803840a1bf33cffc0af7978852f6a1dcb7483cb1da393ddd89"
+checksum = "eddc3096e10610678be0c94db3c8be9f0e300e7410bf06932b0dcdb91f3b58ea"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
