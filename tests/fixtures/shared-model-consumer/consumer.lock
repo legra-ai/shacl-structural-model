@@ -179,9 +179,9 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "rdf-structural-model"
-version = "0.7.30"
+version = "0.7.31"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4941c3a12e6f803a7fea4ab02ca029d880885034b8d9e3e5826cce3d92e3dc48"
+checksum = "f230f1eb9617d981903a64fd707076d700b0f66cbc1290dea80789fa6d2a8cbc"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
@@ -280,7 +280,7 @@ dependencies = [
 
 [[package]]
 name = "shacl-structural-model"
-version = "6.5.20"
+version = "6.5.21"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
