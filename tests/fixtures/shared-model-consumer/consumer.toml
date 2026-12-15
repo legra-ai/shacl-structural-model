@@ -9,7 +9,7 @@ publish = false
 [dev-dependencies]
 shacl-structural-model = { path = "__SHACL_ROOT__" }
 rdf-structural-model = "__RDF_REQUIREMENT__"
-iri-rfc3987 = "=0.3.20"
+iri-rfc3987 = "0.3.20"
 
 [lib]
 path = "consumer.rs"

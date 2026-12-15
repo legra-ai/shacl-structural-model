@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "async-fs-io"
-version = "0.2.14"
+version = "0.2.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8c3c3d8801849188aef8bf565f098198769bf02d9abb7377d45a81fa5bab47ac"
+checksum = "35531ed670a1bdee0668fb216a872565840e76ddc834d6caf5ba425119ed4e37"
 dependencies = [
  "fs2",
  "tempfile",
@@ -179,9 +179,9 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "rdf-structural-model"
-version = "0.7.27"
+version = "0.7.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eddc3096e10610678be0c94db3c8be9f0e300e7410bf06932b0dcdb91f3b58ea"
+checksum = "a5bf7893052c7a07124cb291b8fa258e01ff8b59a6f56043bf197e3c81cb6941"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
@@ -212,9 +212,9 @@ dependencies = [
 
 [[package]]
 name = "rhusky"
-version = "2.0.13"
+version = "2.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fde3d1b47010e0fe5743f2f6b79094352327eef03c3ff32c550e6a41a58cff91"
+checksum = "7ed4f57e759a66347f0eb00bfbe7c51004f1f131baff010e60f0af7f34e4b552"
 dependencies = [
  "async-fs-io",
  "tokio",
@@ -280,7 +280,7 @@ dependencies = [
 
 [[package]]
 name = "shacl-structural-model"
-version = "6.5.16"
+version = "6.5.19"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
