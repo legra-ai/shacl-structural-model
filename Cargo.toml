@@ -29,7 +29,7 @@ doctest = true
 
 [dependencies]
 borrow-or-share = "0.2.4"
-iri-rfc3987 = "0.3.21"
+iri-rfc3987 = "0.3.22"
 rdf-structural-model = "0.7.31"
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
@@ -41,7 +41,7 @@ oxrdf = { version = "0.3.4", default-features = false }
 serde_json = "1"
 
 [build-dependencies]
-rhusky = "2.0.1"
+rhusky = "2.0.21"
 
 [lints.rust]
 missing_docs = "deny"
