@@ -42,6 +42,7 @@ assert_eq!(shape.components[0].kind_name(), "nodeKind");
 - [Annotations and graphs](https://legra-ai.github.io/shacl-structural-model/annotations-and-graphs/)
 - [Serialization and integration](https://legra-ai.github.io/shacl-structural-model/serialization-and-integration/)
 - [Development and verification](https://legra-ai.github.io/shacl-structural-model/development/)
+- [Specification coverage](https://legra-ai.github.io/shacl-structural-model/specification-coverage/)
 
 
 The guides describe the current implementation and name the dated W3C drafts
