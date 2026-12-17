@@ -21,6 +21,7 @@ GUIDES = {
     "annotations-and-graphs": "Annotations and graphs",
     "serialization-and-integration": "Serialization and integration",
     "development": "Development and verification",
+    "specification-coverage": "Specification coverage",
 }
 SITE = None
 
