@@ -59,7 +59,9 @@ Debug and Trace as non-violation messages and does not assign a standard policy
 to custom severities. A validator chooses and records its conformance policy.
 
 Validation reports and results are values produced by a validator. They belong
-to a report model rather than this shape-declaration crate.
+to the separate [`shacl-report-model`](https://legra-ai.github.io/shacl-report-model/)
+crate rather than this shape-declaration crate; it reuses `Severity` and
+`ShaclPath` from here.
 
 ## Graph associations and incomplete data
 

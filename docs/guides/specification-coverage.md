@@ -23,6 +23,12 @@ Baselines:
 
 SHACL-JS is outside the model's scope (ADR 0001) and is not counted.
 
+The validation report vocabulary is not counted here either. Reports and
+results are values a validation run produces, not shapes-graph declarations,
+so the separate [`shacl-report-model`](https://github.com/legra-ai/shacl-report-model)
+crate represents them; see [its coverage report](https://legra-ai.github.io/shacl-report-model/specification-coverage/)
+and [Report vocabulary](#report-vocabulary) below.
+
 ## Status values
 
 | Status | Meaning |
@@ -41,17 +47,17 @@ identifier and test file exists in the repository, and fails on drift.
 
 | Specification | Represented | Boundary | Not represented | Total | Represented share |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SHACL 1.0 Core | 51 | 6 | 2 | 59 | 86.4% |
+| SHACL 1.0 Core | 51 | 6 | 0 | 57 | 89.5% |
 | SHACL 1.0 SPARQL | 7 | 3 | 0 | 10 | 70.0% |
 | SHACL-AF | 18 | 3 | 0 | 21 | 85.7% |
-| SHACL 1.2 Core | 32 | 4 | 3 | 39 | 82.1% |
+| SHACL 1.2 Core | 32 | 4 | 0 | 36 | 88.9% |
 | SHACL 1.2 Node Expressions | 31 | 2 | 0 | 33 | 93.9% |
 | SHACL 1.2 SPARQL Extensions | 7 | 2 | 2 | 11 | 63.6% |
 | SHACL 1.2 Inference Rules | 20 | 1 | 0 | 21 | 95.2% |
-| All specifications | 166 | 21 | 7 | 194 | 85.6% |
+| All specifications | 166 | 21 | 2 | 189 | 87.8% |
 <!-- specification-coverage:end -->
 
-Rows are unweighted: one constraint component and one whole report vocabulary
+Rows are unweighted: one constraint component and all 77 SPARQL function expressions
 count the same. Boundary rows are not failures of this crate; they name work a
 validator, query engine or rule engine must do.
 
@@ -61,15 +67,28 @@ SHACL 1.2 is always in scope. These 1.2 items are not represented today:
 
 | Gap | Specification | Why it is open |
 | --- | --- | --- |
-| Validation report and result vocabulary, restated for 1.2 | SHACL 1.2 Core | Planned for a separate `shacl-report-model` crate (ADR 0001); results are produced by a run, not declared in a shapes graph. |
-| `sh:detail`, `sh:ShaclActivity`, `sh:ShaclAgent`, `sh:usedDataGraph`, `sh:usedShapesGraph`, `sh:usedRulesGraph` | SHACL 1.2 Core | Same report crate. |
-| `sh:conformsToShapesGraph`, `sh:shapesGraphWellFormed`, `sh:conformanceDisallows` | SHACL 1.2 Core | Same report crate. |
 | `sh:update`, `sh:SPARQLUpdateExecutable` | SHACL 1.2 SPARQL Extensions | Declared by the vocabulary without semantics in any dated draft section. |
 | `sh:describe`, `sh:SPARQLDescribeExecutable` | SHACL 1.2 SPARQL Extensions | Declared by the vocabulary without semantics in any dated draft section. |
 
 The vocabulary census (`tests/vocabulary_census.rs`) keeps the same terms on
-its `NOT_YET_MODELLED` list, so a newly vendored term cannot slip past this
-report unclassified.
+its `NOT_YET_MODELLED` list and the report terms on its `REPORT_MODEL` list, so
+a newly vendored term cannot slip past this report unclassified.
+
+## Report vocabulary
+
+These terms are represented by
+[`shacl-report-model`](https://github.com/legra-ai/shacl-report-model), which
+reuses this crate's `Severity` and `ShaclPath`. They are listed for
+orientation and not counted in the summary.
+
+| Terms | Specification | Report-model type |
+| --- | --- | --- |
+| `sh:ValidationReport`, `sh:conforms`, `sh:result`, `sh:shapesGraphWellFormed` | SHACL 1.0 Core 3.6.1 | `ValidationReport` |
+| `sh:ValidationResult`, `sh:focusNode`, `sh:resultPath`, `sh:value`, `sh:sourceShape`, `sh:sourceConstraintComponent`, `sh:resultSeverity`, `sh:resultMessage`, `sh:detail` | SHACL 1.0 Core 3.6.2 | `ValidationResult`, `ResultMessages` |
+| `sh:sourceConstraint` | SHACL 1.0 SPARQL 5.3.2 | `ValidationResult` |
+| `sh:AbstractResult`, `sh:conformanceDisallows`, `sh:nodeAssignmentCount`, `sh:assignment`, `sh:ShapeAssignment` | SHACL 1.2 Core | `ValidationResult`, `ConformanceDisallows`, `ShapeAssignments` |
+| `sh:conformsToShapesGraph` | SHACL 1.2 Core | `ConformsToShapesGraph` |
+| `sh:ShaclActivity`, `sh:ShaclAgent`, `sh:usedDataGraph`, `sh:usedShapesGraph`, `sh:usedRulesGraph` | SHACL 1.2 Core vocabulary | `ShaclActivity`, `ShaclAgent` |
 
 ## SHACL 1.0 Core
 
@@ -126,8 +145,6 @@ report unclassified.
 | `sh:in` | 4.8.3 | Represented | `Component::In`, `tests/core_value_components.rs` | |
 | `sh:shapesGraph` | 3.1 | Represented | `GraphLink`, `GraphLinkKind::ShapesGraph`, `tests/graph_declarations.rs` | |
 | `sh:entailment` | 3.3 | Represented | `EntailmentDeclaration`, `tests/graph_declarations.rs` | |
-| Validation report: `sh:ValidationReport`, `sh:conforms`, `sh:result` | 3.6 | Not represented | `NOT_YET_MODELLED` in `tests/vocabulary_census/not_yet_modelled.rs` | Planned `shacl-report-model` crate. |
-| Validation result properties: `sh:focusNode`, `sh:resultPath`, `sh:value`, `sh:sourceShape`, `sh:sourceConstraintComponent`, `sh:sourceConstraint`, `sh:resultSeverity`, `sh:resultMessage`, `sh:detail` | 3.6.2 | Not represented | `NOT_YET_MODELLED` in `tests/vocabulary_census/not_yet_modelled.rs` | Planned `shacl-report-model` crate. |
 | Focus nodes, value nodes and conformance checking | 3.4, 4 | Boundary | `Component`, `Target` | Validators evaluate the retained declarations. |
 | Shapes-graph well-formedness beyond local arity and tag checks | Appendix A | Boundary | `Component`, `ShaclPath` | Cross-triple syntax rules need the whole graph. |
 | SHACL instance and subclass semantics | 1.5 | Boundary | `Component::Class`, `Target::Class` | `rdfs:subClassOf` traversal is a data-graph query. |
@@ -215,9 +232,6 @@ Rules table, where `RuleKind::Sparql` and `SparqlRuleDeclaration` model them.
 | `sh:shapesGraph`, `sh:dataGraph`, `sh:suggestedShapesGraph` | 6.5, 6.6 | Represented | `GraphLink`, `GraphLinkKind::SuggestedShapesGraph`, `tests/graph_declarations.rs` | |
 | `sh:entailment` | 1.4 | Represented | `EntailmentDeclaration`, `Entailment`, `tests/graph_declarations.rs` | |
 | `sh:incomplete`, `sh:incompleteURIStart` | 6.9.3.1 | Represented | `IncompleteNode`, `IncompleteUriStart`, `tests/graph_declarations.rs` | Data-graph records. |
-| Validation report and result vocabulary, restated for 1.2 | 6.12 | Not represented | `NOT_YET_MODELLED` in `tests/vocabulary_census/not_yet_modelled.rs` | **1.2 gap.** Planned `shacl-report-model` crate. |
-| `sh:detail`, `sh:ShaclActivity`, `sh:ShaclAgent`, `sh:usedDataGraph`, `sh:usedShapesGraph`, `sh:usedRulesGraph` | 6.12 | Not represented | `NOT_YET_MODELLED` in `tests/vocabulary_census/not_yet_modelled.rs` | **1.2 gap.** Report provenance. |
-| `sh:conformsToShapesGraph`, `sh:shapesGraphWellFormed`, `sh:conformanceDisallows` | 6.12 | Not represented | `NOT_YET_MODELLED` in `tests/vocabulary_census/not_yet_modelled.rs` | **1.2 gap.** Report conformance claims. |
 | SHACL list well-formedness for list components | 6.10.5 | Boundary | `Component::MemberShape` | Needs the data graph. |
 | `sh:ByTypes` closure computation | 6.10.9.1 | Boundary | `Closedness::ByTypes` | Needs types and applicable shapes. |
 | Incomplete-data semantics | 6.9.3 | Boundary | `IncompleteNode` | |
