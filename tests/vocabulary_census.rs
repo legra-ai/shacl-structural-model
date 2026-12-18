@@ -1,6 +1,7 @@
 //! Census: every `sh:` term of the vendored W3C vocabularies is accounted for.
 //!
-//! Each term is either modelled, on the commented not-yet-modelled list,
+//! Each term is either modelled, represented by the separate
+//! `shacl-report-model` crate, on the commented not-yet-modelled list,
 //! superseded by its SHACL 1.2 replacement, or a SHACL-JS term. A newly vendored vocabulary term fails this test until it is
 //! classified, and a classification of a term the vocabularies no longer
 //! declare fails too.
@@ -14,12 +15,15 @@
 mod modelled;
 #[path = "vocabulary_census/not_yet_modelled.rs"]
 mod not_yet_modelled;
+#[path = "vocabulary_census/report_model.rs"]
+mod report_model;
 
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use modelled::MODELLED;
 use not_yet_modelled::{NOT_YET_MODELLED, SHACL_JS, SUPERSEDED};
+use report_model::REPORT_MODEL;
 
 const VOCABULARIES: [&str; 2] = ["shacl.ttl", "shacl12.ttl"];
 const COMPONENT_SUFFIX: &str = "ConstraintComponent";
@@ -60,6 +64,10 @@ fn classified_as(term: &str) -> String {
 fn classifications(term: &str) -> usize {
     MODELLED.iter().filter(|(name, _)| *name == term).count()
         + NOT_YET_MODELLED
+            .iter()
+            .filter(|(name, _)| *name == term)
+            .count()
+        + REPORT_MODEL
             .iter()
             .filter(|(name, _)| *name == term)
             .count()
@@ -116,6 +124,7 @@ fn every_classification_names_a_declared_term() {
         .iter()
         .map(|(term, _)| *term)
         .chain(NOT_YET_MODELLED.iter().map(|(term, _)| *term))
+        .chain(REPORT_MODEL.iter().map(|(term, _)| *term))
         .chain(SUPERSEDED.iter().map(|(term, _)| *term))
         .chain(SHACL_JS.iter().copied())
         .filter(|term| !terms.contains(*term))
