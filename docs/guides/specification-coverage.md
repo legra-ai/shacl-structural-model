@@ -101,19 +101,19 @@ report unclassified.
 | `sh:nodeKind` | 4.1.3 | Represented | `Component::NodeKind`, `NodeKind`, `tests/core12_parameter_values.rs` | |
 | `sh:minCount` | 4.2.1 | Represented | `Component::MinCount`, `tests/count_parameters.rs` | |
 | `sh:maxCount` | 4.2.2 | Represented | `Component::MaxCount`, `tests/count_parameters.rs` | |
-| `sh:minExclusive` | 4.3.1 | Represented | `Component::MinExclusive`, `tests/vocabulary_census/modelled.rs` | No dedicated round-trip test yet. |
-| `sh:minInclusive` | 4.3.2 | Represented | `Component::MinInclusive`, `tests/vocabulary_census/modelled.rs` | No dedicated round-trip test yet. |
-| `sh:maxExclusive` | 4.3.3 | Represented | `Component::MaxExclusive`, `tests/vocabulary_census/modelled.rs` | No dedicated round-trip test yet. |
-| `sh:maxInclusive` | 4.3.4 | Represented | `Component::MaxInclusive`, `tests/vocabulary_census/modelled.rs` | No dedicated round-trip test yet. |
+| `sh:minExclusive` | 4.3.1 | Represented | `Component::MinExclusive`, `tests/core_value_components.rs` | |
+| `sh:minInclusive` | 4.3.2 | Represented | `Component::MinInclusive`, `tests/core_value_components.rs` | |
+| `sh:maxExclusive` | 4.3.3 | Represented | `Component::MaxExclusive`, `tests/core_value_components.rs` | |
+| `sh:maxInclusive` | 4.3.4 | Represented | `Component::MaxInclusive`, `tests/core_value_components.rs` | |
 | `sh:minLength` | 4.4.1 | Represented | `Component::MinLength`, `tests/count_parameters.rs` | |
 | `sh:maxLength` | 4.4.2 | Represented | `Component::MaxLength`, `tests/count_parameters.rs` | |
 | `sh:pattern`, `sh:flags` | 4.4.3 | Represented | `Component::Pattern`, `tests/pattern_parameters.rs` | Caller-owned compiled pattern type. |
 | `sh:languageIn` | 4.4.4 | Represented | `Component::LanguageIn`, `LanguageTag`, `tests/language_ranges.rs` | BCP 47 tags checked. |
-| `sh:uniqueLang` | 4.4.5 | Represented | `Component::UniqueLang`, `tests/vocabulary_census/modelled.rs` | No dedicated round-trip test yet. |
+| `sh:uniqueLang` | 4.4.5 | Represented | `Component::UniqueLang`, `tests/core_value_components.rs` | |
 | `sh:equals` | 4.5.1 | Represented | `Component::Equals`, `tests/core12_parameter_values.rs` | |
 | `sh:disjoint` | 4.5.2 | Represented | `Component::Disjoint`, `tests/core12_parameter_values.rs` | |
-| `sh:lessThan` | 4.5.3 | Represented | `Component::LessThan`, `tests/vocabulary_census/modelled.rs` | No dedicated round-trip test yet. |
-| `sh:lessThanOrEquals` | 4.5.4 | Represented | `Component::LessThanOrEquals`, `tests/vocabulary_census/modelled.rs` | No dedicated round-trip test yet. |
+| `sh:lessThan` | 4.5.3 | Represented | `Component::LessThan`, `tests/core_value_components.rs` | |
+| `sh:lessThanOrEquals` | 4.5.4 | Represented | `Component::LessThanOrEquals`, `tests/core_value_components.rs` | |
 | `sh:not` | 4.6.1 | Represented | `Component::Not`, `tests/rdf_identity.rs` | |
 | `sh:and` | 4.6.2 | Represented | `Component::And`, `tests/rdf_identity.rs` | |
 | `sh:or` | 4.6.3 | Represented | `Component::Or`, `tests/rdf_identity.rs` | |
@@ -123,7 +123,7 @@ report unclassified.
 | `sh:qualifiedValueShape`, `sh:qualifiedMinCount`, `sh:qualifiedMaxCount`, `sh:qualifiedValueShapesDisjoint` | 4.7.3 | Represented | `Component::QualifiedValueShape`, `tests/rdf_identity.rs` | |
 | `sh:closed`, `sh:ignoredProperties` | 4.8.1 | Represented | `Component::Closed`, `Closedness`, `tests/core12_components.rs` | |
 | `sh:hasValue` | 4.8.2 | Represented | `Component::HasValue`, `tests/iri_capacity.rs` | |
-| `sh:in` | 4.8.3 | Represented | `Component::In`, `tests/vocabulary_census/modelled.rs` | No dedicated round-trip test yet. |
+| `sh:in` | 4.8.3 | Represented | `Component::In`, `tests/core_value_components.rs` | |
 | `sh:shapesGraph` | 3.1 | Represented | `GraphLink`, `GraphLinkKind::ShapesGraph`, `tests/graph_declarations.rs` | |
 | `sh:entailment` | 3.3 | Represented | `EntailmentDeclaration`, `tests/graph_declarations.rs` | |
 | Validation report: `sh:ValidationReport`, `sh:conforms`, `sh:result` | 3.6 | Not represented | `NOT_YET_MODELLED` in `tests/vocabulary_census/not_yet_modelled.rs` | Planned `shacl-report-model` crate. |
