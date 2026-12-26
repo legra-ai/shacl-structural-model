@@ -24,6 +24,17 @@ updates:
       interval: cron
       cronjob: "28 0 * * *"
       timezone: Etc/UTC
+    groups:
+      shared-policy:
+        applies-to: version-updates
+        patterns: ["legra-ai/github-actions*"]
+      compatible-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
     commit-message:
       prefix: ci
       include: scope
