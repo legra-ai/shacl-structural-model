@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "async-fs-io"
-version = "0.2.22"
+version = "0.2.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc14dd749f27bc9895ebf0f7b98555051a5868b6c8d2bac101574c7e34cf7866"
+checksum = "04ae033ad15ee4b3d04ee9fa4fdd98dbfc70094c6db183407e3e61fe5bc18512"
 dependencies = [
  "fs2",
  "tempfile",
@@ -239,9 +239,9 @@ dependencies = [
 
 [[package]]
 name = "iri-rfc3987"
-version = "0.3.27"
+version = "0.3.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df4a708d01eb77a7975ef7a3dc79b8041b9b31e759c8950a7ede29f2c8f5388f"
+checksum = "b743d9db616889619f8b457423e7d5a792d77846e3477c7a3d63fe0d462a78c9"
 dependencies = [
  "borrow-or-share",
  "ref-cast",
@@ -356,9 +356,9 @@ dependencies = [
 
 [[package]]
 name = "proc-macro2"
-version = "1.0.107"
+version = "1.0.113"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+checksum = "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229"
 dependencies = [
  "unicode-ident",
 ]
@@ -432,9 +432,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-structural-model"
-version = "0.7.40"
+version = "0.7.41"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20ed0152f9fdcd3cbacadf2c8ac7819ef0d9fe15635d7ce4c2bb8f750f620552"
+checksum = "404862b22790fc59487f977c5a1b71b7eb1d9a6c31e5d94ae4caf4a878764c21"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
@@ -471,9 +471,9 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "rhusky"
-version = "2.0.24"
+version = "2.0.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1214d1604515dc3f14efa2e2744bb99b45ba4dbd696bebfaf1039d8ea2589ae3"
+checksum = "c653c9fa581a49f4961b4ecd8762e436e4ccfdbf2494890a2ad9e4d7b3cdf39f"
 dependencies = [
  "async-fs-io",
  "tokio",
