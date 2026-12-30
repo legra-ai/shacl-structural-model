@@ -1,5 +1,5 @@
 @prefix artgov: <https://ekgf.org/ontology/artifact-governance#> .
 
-# Family "RDF, OWL and SHACL", described in https://github.com/legra-ai/.github/blob/main/.grapharch/families.ttl
+# Family "Reasoning and validation", described in https://github.com/legra-ai/.github/blob/main/.grapharch/families.ttl
 <https://github.com/legra-ai/shacl-structural-model> a artgov:Repository ;
-    artgov:inFamily <urn:uuid:fb136593-dca2-49ad-8545-c759fc0e4fa4> .
+    artgov:inFamily <urn:uuid:e4a99f86-69db-49db-b52b-be1a6d32c685> .
